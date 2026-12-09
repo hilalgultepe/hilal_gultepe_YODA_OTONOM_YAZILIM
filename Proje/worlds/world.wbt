@@ -1,0 +1,55 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/road/protos/Road.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/range_rover/RangeRoverSportSVR.proto"
+
+WorldInfo {
+  basicTimeStep 10
+}
+Viewpoint {
+  orientation 0.16417678760933838 0.07553100845819231 -0.9835349760794309 2.291739835426211
+  position 7.3825995928027925 -0.005069041169496191 -0.8246992147410104
+  follow "rectangle arena"
+}
+Road {
+  translation 0 0 0.02
+  wayPoints [
+    -20 -20 0
+    0 -20 0
+    20 -20 0
+    35 -15 0
+    40 0 0
+    35 15 0
+    20 20 0
+    0 20 0
+    -20 20 0
+    -35 15 0
+    -40 0 0
+    -35 -15 0
+    -20 -20 0
+  ]
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 120 120
+}
+RangeRoverSportSVR {
+  hidden position_0_0 -2.7485723880705906e-11
+  hidden position2_0_0 3.328947148764261e-06
+  hidden position_0_1 3.3672565436817376e-11
+  hidden position2_0_1 3.3289470682119273e-06
+  hidden position_0_2 1.6452890992448343e-06
+  hidden position_0_3 1.645289019583204e-06
+  hidden rotation_1 1.374286193988452e-11 -0.9999999999659145 8.256581631206323e-06 3.328934085049e-06
+  hidden rotation_2 1.6836282717547386e-11 0.9999999999488426 -1.0115079857112348e-05 3.328934085049e-06
+  hidden rotation_3 0 -1 0 1.6453473260215103e-06
+  hidden rotation_4 0 1 0 1.6453473260215103e-06
+  translation 0.0001183448927977171 -4.417362496751024e-11 0.14247023394177996
+  rotation -1.1616627376321083e-07 0.9999999999999932 -5.483769333306598e-09 0.021055512829556408
+}
