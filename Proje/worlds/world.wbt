@@ -40,6 +40,27 @@ RectangleArena {
   floorSize 120 120
 }
 RangeRoverSportSVR {
+  translation -10 -21.75 0.4
+  rotation 0 0 1 0
+  controller "robotaksi"
+  sensorsSlotFront [
+    Camera {
+      translation 0 0 0.5
+      name "camera"
+      width 640
+      height 360
+    }
+  ]
+  sensorsSlotTop [
+    Lidar {
+      translation 0 0 0.2
+      name "lidar"
+      horizontalResolution 360
+      fieldOfView 3.14
+      numberOfLayers 1
+      maxRange 20
+    }
+  ]
   hidden position_0_0 -2.7485723880705906e-11
   hidden position2_0_0 3.328947148764261e-06
   hidden position_0_1 3.3672565436817376e-11
@@ -50,6 +71,4 @@ RangeRoverSportSVR {
   hidden rotation_2 1.6836282717547386e-11 0.9999999999488426 -1.0115079857112348e-05 3.328934085049e-06
   hidden rotation_3 0 -1 0 1.6453473260215103e-06
   hidden rotation_4 0 1 0 1.6453473260215103e-06
-  translation 0.0001183448927977171 -4.417362496751024e-11 0.14247023394177996
-  rotation -1.1616627376321083e-07 0.9999999999999932 -5.483769333306598e-09 0.021055512829556408
 }
