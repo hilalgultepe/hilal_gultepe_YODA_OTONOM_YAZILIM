@@ -1,0 +1,66 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/road/protos/Road.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/range_rover/RangeRoverSportSVR.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  position -19.5 -21.75 1.5
+  follow "vehicle"
+  followType "Tracking Shot"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 120 120
+}
+Road {
+  translation 0 0 0.02
+  width 7
+  numberOfLanes 2
+  numberOfForwardLanes 1
+  wayPoints [
+    -20 -20 0
+    0 -20 0
+    20 -20 0
+    35 -15 0
+    40 0 0
+    35 15 0
+    20 20 0
+    0 20 0
+    -20 20 0
+    -35 15 0
+    -40 0 0
+    -35 -15 0
+    -20 -20 0
+  ]
+}
+RangeRoverSportSVR {
+  translation -10 -21.75 0.4
+  rotation 0 0 1 0
+  controller "robotaksi"
+  sensorsSlotFront [
+    Camera {
+      translation 0 0 0.5
+      name "camera"
+      width 640
+      height 360
+    }
+  ]
+  sensorsSlotTop [
+    Lidar {
+      translation 0 0 0.2
+      name "lidar"
+      horizontalResolution 360
+      fieldOfView 3.14
+      numberOfLayers 1
+      maxRange 20
+    }
+  ]
+}
