@@ -5,57 +5,159 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/road/protos/Road.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/range_rover/RangeRoverSportSVR.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/animals/protos/Dog.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/Pedestrian.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/balls/protos/SoccerBall.proto"
 
 WorldInfo {
 }
 Viewpoint {
-  position -19.5 -21.75 1.5
-  follow "vehicle"
-  followType "Tracking Shot"
+  position 0 0 260
+  orientation 0 1 0 1.5708
+  near 5
 }
 TexturedBackground {
 }
 TexturedBackgroundLight {
 }
 RectangleArena {
-  floorSize 160 160
+  rotation 0 0 1 2.35619
+  floorSize 200 200
+}
+Dog {
+  translation 35 -21 0
+  name "dog(1)"
+}
+Dog {
+  translation 37 -21 0
+  rotation 0 0 1 -3.1415853071795863
+  color 0.25 0.12 0.05
 }
 Road {
   translation 0 0 0.02
-  width 7
-  numberOfLanes 2
-  numberOfForwardLanes 1
+  name "ana_yol"
+  leftBorder FALSE
   wayPoints [
-    -35 -45 0
-    -10 -45 0
-    15 -45 0
-    38 -42 0
-    52 -30 0
-    55 -10 0
-    52 10 0
-    45 28 0
-    30 40 0
-    10 40 0
-    -5 30 0
-    -20 22 0
-    -35 30 0
-    -45 42 0
-    -52 30 0
-    -55 10 0
-    -52 -10 0
-    -50 -30 0
-    -44 -40 0
-    -35 -45 0
+    -20 -45 0, 0 -45 0, 20 -45 0, 40 -45 0, 52 -39 0, 57 -25 0, 57 -12 0, 56 0 0, 57 12 0, 57 25 0, 52 39 0, 40 45 0, 20 45 0, 0 45 0, -20 45 0, -40 45 0, -52 39 0, -57 25 0, -57 12 0, -56 0 0, -57 -12 0, -57 -25 0, -52 -39 0, -40 -45 0, -30 -45 0, -20 -45 0
   ]
 }
+Road {
+  translation 0 0 0.06
+  name "kavsak_halka"
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    14 0 0
+    12.93 5.36 0
+    9.9 9.9 0
+    5.36 12.93 0
+    0 14 0
+    -5.36 12.93 0
+    -9.9 9.9 0
+    -12.93 5.36 0
+    -14 0 0
+    -12.93 -5.36 0
+    -9.9 -9.9 0
+    -5.36 -12.93 0
+    0 -14 0
+    5.36 -12.93 0
+    9.9 -9.9 0
+    12.93 -5.36 0
+    14 0 0
+  ]
+}
+Road {
+  translation 0 0 0.04
+  name "kol_sag"
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    15 0 0
+    34 0 0
+    53 0 0
+  ]
+}
+Road {
+  translation 0 0 0.04
+  name "kol_sol"
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    -15 0 0
+    -34 0 0
+    -53 0 0
+  ]
+}
+Road {
+  translation 0 0 0.04
+  name "kol_ust"
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    0 15 0
+    0 28.5 0
+    0 42 0
+  ]
+}
+Road {
+  translation 0 0 0.04
+  name "kol_alt"
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    0 -15 0
+    0 -28.5 0
+    0 -42 0
+  ]
+}
+Solid {
+  translation 0 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.5 0.2
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.3
+        radius 10.5
+      }
+    }
+  ]
+  name "kavsak_adasi"
+  boundingObject Cylinder {
+    height 0.3
+    radius 10.5
+  }
+}
 RangeRoverSportSVR {
-  translation -10 -21.75 0.4
-  rotation 0 0 1 0
+  hidden position_0_0 -1.2701683820449074e-11
+  hidden position2_0_0 0.0007677325878065239
+  hidden position_0_1 1.6311277367336212e-11
+  hidden position2_0_1 0.0007677325845157321
+  hidden position_0_2 0.0004966662885505524
+  hidden position_0_3 0.0004966662852995779
+  hidden linearVelocity_0 -1.9012768054141022e-14 -7.409162813027799e-14 0
+  hidden angularVelocity_0 -9.101060435963147e-15 1.0240443807689098e-16 -1.3011128821661567e-15
+  hidden rotation_1 6.3508419102245355e-12 -0.9999999999999998 1.6544410642852036e-08 0.0007677325877404263
+  hidden linearVelocity_1 1.2626538347749918e-14 5.230674421219672e-14 -3.5224677871985303e-15
+  hidden angularVelocity_1 -1.1705062446401665e-14 7.303481181533813e-15 -1.2519878469945268e-15
+  hidden rotation_2 8.155638683668103e-12 0.9999999999999997 -2.124603917450149e-08 0.0007677325842697708
+  hidden linearVelocity_2 1.1584563742852949e-14 5.3538671612945016e-14 2.4283304851538307e-15
+  hidden angularVelocity_2 -1.6630131935116417e-14 6.6825693157733e-15 -1.2961734055836937e-15
+  hidden rotation_3 0 -1 0 0.0004966662888096372
+  hidden linearVelocity_3 1.850733260920932e-14 4.6195027908398665e-14 -3.50744464195279e-15
+  hidden angularVelocity_3 -8.315921793324238e-15 1.0575491312057113e-14 -1.2577728417574042e-15
+  hidden rotation_4 0 1 0 0.0004966662852330771
+  hidden linearVelocity_4 1.5315605916407455e-14 4.626931831799806e-14 3.0346776929581726e-15
+  hidden angularVelocity_4 -7.677840349452768e-15 8.776706017068866e-15 -1.2647027407326588e-15
+  translation -9.999340293431523 -46.749999999886455 -0.14893080652144164
+  rotation -2.9643684917703685e-07 0.999999999999956 2.1363662860517763e-09 0.022730468020641388
   controller "robotaksi"
   sensorsSlotFront [
     Camera {
       translation 0 0 0.5
-      name "camera"
       width 640
       height 360
     }
@@ -63,11 +165,1921 @@ RangeRoverSportSVR {
   sensorsSlotTop [
     Lidar {
       translation 0 0 0.2
-      name "lidar"
       horizontalResolution 360
       fieldOfView 3.14
       numberOfLayers 1
       maxRange 20
     }
   ]
+}
+Solid {
+  translation 34 22 12
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.4 0.35
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 20 20 24
+      }
+    }
+  ]
+  name "blok_kd"
+  boundingObject Box {
+    size 20 20 24
+  }
+}
+Solid {
+  translation 34 65 12
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.4 0.35
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 20 20 24
+      }
+    }
+  ]
+  name "blok_kd2"
+  boundingObject Box {
+    size 20 20 24
+  }
+}
+Solid {
+  translation -34 -22 12
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.5 0.35
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 20 20 24
+      }
+    }
+  ]
+  name "blok_gb"
+  boundingObject Box {
+    size 20 20 24
+  }
+}
+Solid {
+  translation -34 -65 12
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.5 0.35
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 20 20 24
+      }
+    }
+  ]
+  name "blok_gb2"
+  boundingObject Box {
+    size 20 20 24
+  }
+}
+Solid {
+  translation -34 22 0
+  children [
+    Pose {
+      translation 0 0 0.025
+      children [
+        Shape {
+          appearance DEF PARK_CIM PBRAppearance {
+            baseColor 0.25 0.55 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 20 20 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -5 -5 0.15
+      children [
+        Shape {
+          appearance DEF PARK_KUM PBRAppearance {
+            baseColor 0.76 0.65 0.4
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 8 8 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 6 -6 1.5
+      children [
+        Shape {
+          appearance DEF PARK_KIRMIZI PBRAppearance {
+            baseColor 0.8 0.2 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 2 2 3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 6 -2.5 1.5
+      rotation 1 0 0 -0.5404
+      children [
+        Shape {
+          appearance DEF PARK_SARI PBRAppearance {
+            baseColor 0.9 0.75 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 1.2 5.83 0.15
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 6 -7.1 1.5
+      children [
+        Shape {
+          appearance DEF PARK_GRI PBRAppearance {
+            baseColor 0.45 0.45 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 1 0.15 3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -8 6 1.5
+      children [
+        Shape {
+          appearance DEF PARK_MAVI PBRAppearance {
+            baseColor 0.2 0.35 0.75
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.2 3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -2 6 1.5
+      children [
+        Shape {
+          appearance USE PARK_MAVI
+          geometry Box {
+            size 0.2 0.2 3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -5 6 3
+      children [
+        Shape {
+          appearance USE PARK_MAVI
+          geometry Box {
+            size 6.4 0.2 0.2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -6.72 6 1.8
+      children [
+        Shape {
+          appearance USE PARK_GRI
+          geometry Box {
+            size 0.04 0.04 2.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -6.28 6 1.8
+      children [
+        Shape {
+          appearance USE PARK_GRI
+          geometry Box {
+            size 0.04 0.04 2.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -6.5 6 0.6
+      children [
+        Shape {
+          appearance USE PARK_KIRMIZI
+          geometry Box {
+            size 0.5 0.25 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -3.72 6 1.8
+      children [
+        Shape {
+          appearance USE PARK_GRI
+          geometry Box {
+            size 0.04 0.04 2.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -3.28 6 1.8
+      children [
+        Shape {
+          appearance USE PARK_GRI
+          geometry Box {
+            size 0.04 0.04 2.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -3.5 6 0.6
+      children [
+        Shape {
+          appearance USE PARK_SARI
+          geometry Box {
+            size 0.5 0.25 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 5 6 0.25
+      children [
+        Shape {
+          appearance USE PARK_GRI
+          geometry Box {
+            size 0.3 0.3 0.5
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 5 6 0.55
+      rotation 0 1 0 0.2
+      children [
+        Shape {
+          appearance USE PARK_SARI
+          geometry Box {
+            size 4 0.4 0.1
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 10 0.4
+      children [
+        Shape {
+          appearance DEF PARK_KAHVE PBRAppearance {
+            baseColor 0.45 0.3 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 20 0.1 0.8
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -10 0.4
+      children [
+        Shape {
+          appearance USE PARK_KAHVE
+          geometry Box {
+            size 20 0.1 0.8
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 10 0 0.4
+      children [
+        Shape {
+          appearance USE PARK_KAHVE
+          geometry Box {
+            size 0.1 20 0.8
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -10 0 0.4
+      children [
+        Shape {
+          appearance USE PARK_KAHVE
+          geometry Box {
+            size 0.1 20 0.8
+          }
+        }
+      ]
+    }
+  ]
+  name "oyun_parki"
+}
+Solid {
+  children [
+    Pose {
+      translation 35 -23 0.025
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.25 0.55 0.25
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 22 22 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 28 -14 1.5
+      children [
+        Shape {
+          appearance DEF AGAC_GOVDE PBRAppearance {
+            baseColor 0.4 0.25 0.12
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 3
+            radius 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 28 -14 4.5
+      children [
+        Shape {
+          appearance DEF AGAC_YAPRAK_A PBRAppearance {
+            baseColor 0.12 0.4 0.15
+            roughness 1
+            metalness 0
+          }
+          geometry Sphere {
+            radius 2.5
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 38 -16 2
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 4
+            radius 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 38 -16 5.8
+      children [
+        Shape {
+          appearance DEF AGAC_YAPRAK_B PBRAppearance {
+            baseColor 0.2 0.5 0.2
+            roughness 1
+            metalness 0
+          }
+          geometry Sphere {
+            radius 3
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 46 -14 1.25
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 2.5
+            radius 0.25
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 46 -14 3.7
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_A
+          geometry Sphere {
+            radius 2
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 32 -26 1.75
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 3.5
+            radius 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 32 -26 5.2
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_B
+          geometry Sphere {
+            radius 2.8
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 42 -24 1.5
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 3
+            radius 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 42 -24 4.3
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_A
+          geometry Sphere {
+            radius 2.2
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 28 -32 2.25
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 4.5
+            radius 0.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 28 -32 6.4
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_B
+          geometry Sphere {
+            radius 3.2
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 44 -32 1.5
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 3
+            radius 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 44 -32 4.5
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_A
+          geometry Sphere {
+            radius 2.5
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 40 -20 1.5
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 3
+            radius 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 40 -20 4.5
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_A
+          geometry Sphere {
+            radius 2.5
+            subdivision 2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 40 -20 1.5
+      children [
+        Shape {
+          appearance USE AGAC_GOVDE
+          geometry Cylinder {
+            height 3
+            radius 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 40 -20 4.5
+      children [
+        Shape {
+          appearance USE AGAC_YAPRAK_A
+          geometry Sphere {
+            radius 2.5
+            subdivision 2
+          }
+        }
+      ]
+    }
+  ]
+  name "agaclar"
+}
+Solid {
+  children [
+    Pose {
+      translation 22 6.5 0
+      children [
+        DEF SIRA_AGAC_A Group {
+          children [
+            Pose {
+              translation 0 0 1.5
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.4 0.25 0.12
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    height 3
+                    radius 0.3
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation 0 0 4.5
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.12 0.4 0.15
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Sphere {
+                    radius 2.5
+                    subdivision 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 29 6.5 0
+      children [
+        DEF SIRA_AGAC_B Group {
+          children [
+            Pose {
+              translation 0 0 2
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.4 0.25 0.12
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    height 4
+                    radius 0.35
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation 0 0 5.8
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.2 0.5 0.2
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Sphere {
+                    radius 3
+                    subdivision 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 22 -6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 29 -6.5 0
+      children [
+        USE SIRA_AGAC_B
+      ]
+    }
+    Pose {
+      translation 36 6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 36 -6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -22 6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -22 -6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -29 6.5 0
+      children [
+        USE SIRA_AGAC_B
+      ]
+    }
+    Pose {
+      translation -29 -6.5 0
+      children [
+        USE SIRA_AGAC_B
+      ]
+    }
+    Pose {
+      translation -36 6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -36 -6.5 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 6.5 22 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -6.5 22 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 6.5 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -6.5 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 6.5 -22 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -6.5 -22 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 6.5 -29 0
+      children [
+        USE SIRA_AGAC_B
+      ]
+    }
+    Pose {
+      translation -6.5 -29 0
+      children [
+        USE SIRA_AGAC_B
+      ]
+    }
+    Pose {
+      translation 6.5 -36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -6.5 -36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+  ]
+  name "agac_sirasi"
+}
+Solid {
+  translation -34 -45 0.045
+  children [
+    Pose {
+      translation 0 -3 0
+      children [
+        Shape {
+          appearance DEF YAYA_BEYAZ PBRAppearance {
+            baseColor 0.9 0.9 0.9
+            roughness 1
+            metalness 0
+          }
+          geometry DEF YAYA_SERIT Box {
+            size 3 0.5 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 -1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 3 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+  ]
+  name "yaya_gecidi"
+}
+Solid {
+  translation -38 -50.2 0
+  rotation 0 0 1 -1.5708
+  children [
+    DEF ARAC_ISIGI Group {
+      children [
+        Pose {
+          translation 0 0 1.75
+          children [
+            Shape {
+              appearance DEF ISIK_GOVDE PBRAppearance {
+                baseColor 0.25 0.25 0.28
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 3.5
+                radius 0.08
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 3.7
+          children [
+            Shape {
+              appearance USE ISIK_GOVDE
+              geometry Box {
+                size 0.35 0.3 1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.17 4
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.4 0 0
+                roughness 0.5
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.11
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.17 3.7
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.45 0.35 0
+                roughness 0.5
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.11
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.17 3.4
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0 0.3 0
+                roughness 0.5
+                metalness 0
+                emissiveColor 0 1 0
+              }
+              geometry Sphere {
+                radius 0.11
+                subdivision 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "arac_isigi_1"
+}
+Solid {
+  translation -30 -39.8 0
+  rotation 0 0 1 1.5708
+  children [
+    USE ARAC_ISIGI
+  ]
+  name "arac_isigi_2"
+}
+Solid {
+  translation -36.3 -50.2 0
+  rotation 0 0 1 3.1416
+  children [
+    DEF YAYA_ISIGI Group {
+      children [
+        Pose {
+          translation 0 0 1.3
+          children [
+            Shape {
+              appearance DEF YAYA_ISIK_GOVDE PBRAppearance {
+                baseColor 0.25 0.25 0.28
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 2.6
+                radius 0.06
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 2.55
+          children [
+            Shape {
+              appearance USE YAYA_ISIK_GOVDE
+              geometry Box {
+                size 0.3 0.25 0.7
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.14 2.72
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.3 0 0
+                roughness 0.5
+                metalness 0
+                emissiveColor 1 0 0
+              }
+              geometry Sphere {
+                radius 0.08
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.14 2.38
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0 0.25 0
+                roughness 0.5
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.08
+                subdivision 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "yaya_isigi_1"
+}
+Solid {
+  translation -31.7 -39.8 0
+  children [
+    USE YAYA_ISIGI
+  ]
+  name "yaya_isigi_2"
+}
+Solid {
+  translation 35 45 0.045
+  children [
+    Pose {
+      translation 0 -3 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 -2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 -1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 3 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation -4 -5.2 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE ARAC_ISIGI
+      ]
+    }
+    Pose {
+      translation 4 5.2 0
+      rotation 0 0 1 1.5708
+      children [
+        USE ARAC_ISIGI
+      ]
+    }
+    Pose {
+      translation -2.3 -5.2 0
+      rotation 0 0 1 3.1416
+      children [
+        USE YAYA_ISIGI
+      ]
+    }
+    Pose {
+      translation 2.3 5.2 0
+      children [
+        USE YAYA_ISIGI
+      ]
+    }
+  ]
+  name "gecit_2"
+}
+Solid {
+  translation -34 0 0.065
+  children [
+    Pose {
+      translation 0 -3 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 -2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 -1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 1 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 2 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation 0 3 0
+      children [
+        Shape {
+          appearance USE YAYA_BEYAZ
+          geometry USE YAYA_SERIT
+        }
+      ]
+    }
+    Pose {
+      translation -4 -5.2 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE ARAC_ISIGI
+      ]
+    }
+    Pose {
+      translation 4 5.2 0
+      rotation 0 0 1 1.5708
+      children [
+        USE ARAC_ISIGI
+      ]
+    }
+    Pose {
+      translation -2.3 -5.2 0
+      rotation 0 0 1 3.1416
+      children [
+        USE YAYA_ISIGI
+      ]
+    }
+    Pose {
+      translation 2.3 5.2 0
+      children [
+        USE YAYA_ISIGI
+      ]
+    }
+  ]
+  name "gecit_3"
+}
+Solid {
+  translation 0 0 0.3
+  children [
+    Pose {
+      translation 0 0 0.3
+      children [
+        Shape {
+          appearance DEF CESME_TAS PBRAppearance {
+            baseColor 0.5 0.5 0.52
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.6
+            radius 4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.6
+      children [
+        Shape {
+          appearance DEF CESME_SU PBRAppearance {
+            baseColor 0.2 0.5 0.9
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.1
+            radius 3.6
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.5
+      children [
+        Shape {
+          appearance USE CESME_TAS
+          geometry Cylinder {
+            height 1.8
+            radius 0.45
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.4
+      children [
+        Shape {
+          appearance USE CESME_TAS
+          geometry Cylinder {
+            height 0.25
+            radius 1.6
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.52
+      children [
+        Shape {
+          appearance USE CESME_SU
+          geometry Cylinder {
+            height 0.06
+            radius 1.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3
+      children [
+        Shape {
+          appearance USE CESME_TAS
+          geometry Cylinder {
+            height 1
+            radius 0.12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3.3
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.3 0.6 0.95
+            transparency 0.4
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cone {
+            bottomRadius 0.45
+            height 1.4
+          }
+        }
+      ]
+    }
+  ]
+  name "cesme"
+}
+Solid {
+  children [
+    Pose {
+      translation 25.5 5 0
+      rotation 0 0 1 3.1416
+      children [
+        DEF SOKAK_LAMBASI Group {
+          children [
+            Pose {
+              translation 0 0 3
+              children [
+                Shape {
+                  appearance DEF SL_GOVDE PBRAppearance {
+                    baseColor 0.2 0.2 0.22
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    height 6
+                    radius 0.1
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation 0 0.6 6.1
+              children [
+                Shape {
+                  appearance USE SL_GOVDE
+                  geometry Box {
+                    size 0.3 1.4 0.15
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation 0 1.2 5.95
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.9 0.8 0.4
+                    roughness 1
+                    metalness 0
+                    emissiveColor 0.9 0.8 0.4
+                  }
+                  geometry Sphere {
+                    radius 0.2
+                    subdivision 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 25.5 -5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 32.5 5 0
+      rotation 0 0 1 3.1416
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 32.5 -5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -25.5 5 0
+      rotation 0 0 1 3.1416
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -25.5 -5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 5 25.5 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -5 25.5 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 5 32.5 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -5 32.5 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 5 -25.5 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -5 -25.5 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 5 -32.5 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -5 -32.5 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+  ]
+  name "sokak_lambalari"
+}
+Solid {
+  children [
+    Pose {
+      translation 48.5 14 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 48.5 28 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 51.5 21 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 51.5 7 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 51.5 -7 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 51.5 -21 0
+      rotation 0 0 1 -1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -48.5 14 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -48.5 28 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -48.5 -14 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -48.5 -28 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -51.5 21 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -51.5 7 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -51.5 -7 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -51.5 -21 0
+      rotation 0 0 1 1.5708
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 16 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 30 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -16 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -30 36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 23 39.5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 37 39.5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -23 39.5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -37 39.5 0
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 16 -36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation -16 -36 0
+      children [
+        USE SIRA_AGAC_A
+      ]
+    }
+    Pose {
+      translation 23 -39.5 0
+      rotation 0 0 1 3.1416
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation 37 -39.5 0
+      rotation 0 0 1 3.1416
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+    Pose {
+      translation -23 -39.5 0
+      rotation 0 0 1 3.1416
+      children [
+        USE SOKAK_LAMBASI
+      ]
+    }
+  ]
+  name "dis_yol_ic_agac_lamba"
+}
+Pedestrian {
+  translation -34 0 1.4
+}
+SoccerBall {
+  translation -38 15 0.2990583836396434
+  radius 0.3
+}
+DEF TABELA_DUR Solid {
+  translation -33 -50.2 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur"
+}
+
+DEF TABELA_DUR2 Solid {
+  translation -35 -39.8 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur2"
+}
+
+DEF TABELA_DUR3 Solid {
+  translation -35 -39.8 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur3"
+}
+
+DEF TABELA_DUR4 Solid {
+  translation -35 -39.8 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur4"
+}
+
+DEF TABELA_DUR5 Solid {
+  translation -35 -39.8 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur5"
+}
+
+
+DEF TABELA_DUR6 Solid {
+  translation -35 -39.8 0
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dur.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_dur6"
 }
