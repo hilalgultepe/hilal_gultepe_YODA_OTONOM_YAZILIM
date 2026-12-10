@@ -18,7 +18,7 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 RectangleArena {
-  floorSize 120 120
+  floorSize 160 160
 }
 Road {
   translation 0 0 0.02
@@ -26,19 +26,26 @@ Road {
   numberOfLanes 2
   numberOfForwardLanes 1
   wayPoints [
-    -20 -20 0
-    0 -20 0
-    20 -20 0
-    35 -15 0
-    40 0 0
-    35 15 0
-    20 20 0
-    0 20 0
-    -20 20 0
-    -35 15 0
-    -40 0 0
-    -35 -15 0
-    -20 -20 0
+    -35 -45 0
+    -10 -45 0
+    15 -45 0
+    38 -42 0
+    52 -30 0
+    55 -10 0
+    52 10 0
+    45 28 0
+    30 40 0
+    10 40 0
+    -5 30 0
+    -20 22 0
+    -35 30 0
+    -45 42 0
+    -52 30 0
+    -55 10 0
+    -52 -10 0
+    -50 -30 0
+    -44 -40 0
+    -35 -45 0
   ]
 }
 RangeRoverSportSVR {
