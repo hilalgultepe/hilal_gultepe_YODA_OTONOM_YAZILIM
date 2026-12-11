@@ -37,6 +37,7 @@ Road {
   translation 0 0 0.02
   name "ana_yol"
   leftBorder FALSE
+  rightBorder FALSE
   wayPoints [
     -20 -45 0, 0 -45 0, 20 -45 0, 40 -45 0, 52 -39 0, 57 -25 0, 57 -12 0, 56 0 0, 57 12 0, 57 25 0, 52 39 0, 40 45 0, 20 45 0, 0 45 0, -20 45 0, -40 45 0, -52 39 0, -57 25 0, -57 12 0, -56 0 0, -57 -12 0, -57 -25 0, -52 -39 0, -40 -45 0, -30 -45 0, -20 -45 0
   ]
@@ -110,6 +111,34 @@ Road {
     0 -42 0
   ]
 }
+Road {
+  translation 0 0 0.04
+  name "giris_yolu_alt"
+  width 4
+  numberOfLanes 1
+  numberOfForwardLanes 1
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    0 -72 0
+    0 -60 0
+    0 -46.4 0
+  ]
+}
+Road {
+  translation 0 0 0.04
+  name "giris_yolu_sol"
+  width 4
+  numberOfLanes 1
+  numberOfForwardLanes 1
+  rightBorder FALSE
+  leftBorder FALSE
+  wayPoints [
+    -77 0 0
+    -68 0 0
+    -58.5 0 0
+  ]
+}
 Solid {
   translation 0 0 0.15
   children [
@@ -132,28 +161,8 @@ Solid {
   }
 }
 RangeRoverSportSVR {
-  hidden position_0_0 -1.2701683820449074e-11
-  hidden position2_0_0 0.0007677325878065239
-  hidden position_0_1 1.6311277367336212e-11
-  hidden position2_0_1 0.0007677325845157321
-  hidden position_0_2 0.0004966662885505524
-  hidden position_0_3 0.0004966662852995779
-  hidden linearVelocity_0 -1.9012768054141022e-14 -7.409162813027799e-14 0
-  hidden angularVelocity_0 -9.101060435963147e-15 1.0240443807689098e-16 -1.3011128821661567e-15
-  hidden rotation_1 6.3508419102245355e-12 -0.9999999999999998 1.6544410642852036e-08 0.0007677325877404263
-  hidden linearVelocity_1 1.2626538347749918e-14 5.230674421219672e-14 -3.5224677871985303e-15
-  hidden angularVelocity_1 -1.1705062446401665e-14 7.303481181533813e-15 -1.2519878469945268e-15
-  hidden rotation_2 8.155638683668103e-12 0.9999999999999997 -2.124603917450149e-08 0.0007677325842697708
-  hidden linearVelocity_2 1.1584563742852949e-14 5.3538671612945016e-14 2.4283304851538307e-15
-  hidden angularVelocity_2 -1.6630131935116417e-14 6.6825693157733e-15 -1.2961734055836937e-15
-  hidden rotation_3 0 -1 0 0.0004966662888096372
-  hidden linearVelocity_3 1.850733260920932e-14 4.6195027908398665e-14 -3.50744464195279e-15
-  hidden angularVelocity_3 -8.315921793324238e-15 1.0575491312057113e-14 -1.2577728417574042e-15
-  hidden rotation_4 0 1 0 0.0004966662852330771
-  hidden linearVelocity_4 1.5315605916407455e-14 4.626931831799806e-14 3.0346776929581726e-15
-  hidden angularVelocity_4 -7.677840349452768e-15 8.776706017068866e-15 -1.2647027407326588e-15
-  translation -9.999340293431523 -46.749999999886455 -0.14893080652144164
-  rotation -2.9643684917703685e-07 0.999999999999956 2.1363662860517763e-09 0.022730468020641388
+  translation -10 -46.75 0.4
+  rotation 0 0 1 0
   controller "robotaksi"
   sensorsSlotFront [
     Camera {
@@ -725,31 +734,7 @@ Solid {
         }
       ]
     }
-    Pose {
-      translation 40 -20 1.5
-      children [
-        Shape {
-          appearance USE AGAC_GOVDE
-          geometry Cylinder {
-            height 3
-            radius 0.3
-          }
-        }
-      ]
-    }
-    Pose {
-      translation 40 -20 4.5
-      children [
-        Shape {
-          appearance USE AGAC_YAPRAK_A
-          geometry Sphere {
-            radius 2.5
-            subdivision 2
-          }
-        }
-      ]
-    }
-  ]
+]
   name "agaclar"
 }
 Solid {
@@ -1825,14 +1810,16 @@ Solid {
   name "dis_yol_ic_agac_lamba"
 }
 Pedestrian {
-  translation -34 0 1.4
+  translation 37 -25 1.27
+  rotation 0 0 1 2.0354056994857643
 }
 SoccerBall {
-  translation -38 15 0.2990583836396434
+  translation -38 15 0.6
   radius 0.3
 }
 DEF TABELA_DUR Solid {
-  translation -33 -50.2 0
+  translation -39.5 -50.2 0
+  rotation 0 0 1 3.1416
   children [
     Pose {
       translation 0 0 1.1
@@ -1872,9 +1859,8 @@ DEF TABELA_DUR Solid {
   ]
   name "tabela_dur"
 }
-
 DEF TABELA_DUR2 Solid {
-  translation -35 -39.8 0
+  translation -31 -39.8 0
   children [
     Pose {
       translation 0 0 1.1
@@ -1914,9 +1900,9 @@ DEF TABELA_DUR2 Solid {
   ]
   name "tabela_dur2"
 }
-
 DEF TABELA_DUR3 Solid {
-  translation -35 -39.8 0
+  translation 28 39.8 0
+  rotation 0 0 1 3.1416
   children [
     Pose {
       translation 0 0 1.1
@@ -1956,9 +1942,8 @@ DEF TABELA_DUR3 Solid {
   ]
   name "tabela_dur3"
 }
-
 DEF TABELA_DUR4 Solid {
-  translation -35 -39.8 0
+  translation 42 50 0
   children [
     Pose {
       translation 0 0 1.1
@@ -1998,9 +1983,9 @@ DEF TABELA_DUR4 Solid {
   ]
   name "tabela_dur4"
 }
-
 DEF TABELA_DUR5 Solid {
-  translation -35 -39.8 0
+  translation -40 -5 0.065
+  rotation 0 0 1 3.1416
   children [
     Pose {
       translation 0 0 1.1
@@ -2040,10 +2025,8 @@ DEF TABELA_DUR5 Solid {
   ]
   name "tabela_dur5"
 }
-
-
 DEF TABELA_DUR6 Solid {
-  translation -35 -39.8 0
+  translation -29 5 0.065
   children [
     Pose {
       translation 0 0 1.1
@@ -2082,4 +2065,347 @@ DEF TABELA_DUR6 Solid {
     }
   ]
   name "tabela_dur6"
+}
+DEF TABELA_SAGA_MECBURI Solid {
+  translation -64 -3.2 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/saga_mecburi.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "saga_mecburi"
+}
+DEF TABELA_SOLA_DONULMEZ Solid {
+  translation 36 -52 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/sola_donulmez.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_sola_donulmez"
+}
+DEF TABELA_SAGA_DONULMEZ Solid {
+  translation -8 -52.2 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/saga_donulmez.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_saga_donulmez"
+}
+DEF TABELA_SOLA_MECBURI Solid {
+  translation -62.5 -30 0
+  rotation 0 0 1 1.5708
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/sola_mecburi.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_sola_mecburi"
+}
+DEF ENGEL_KUTU Solid {
+  translation 12 -46.75 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.4 0.1
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 1 1 1
+      }
+    }
+  ]
+  name "engel_kutu"
+  boundingObject Box {
+    size 1 1 1
+  }
+}
+DEF ENGEL_VARIL Solid {
+  translation -12 46.75 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.3 0.7
+        roughness 0.6
+        metalness 0
+      }
+      geometry Cylinder {
+        height 1
+        radius 0.4
+      }
+    }
+  ]
+  name "engel_varil"
+  boundingObject Cylinder {
+    height 1
+    radius 0.4
+  }
+}
+
+DEF TABELA_SOLA_DONULMEZ Solid {
+  translation 36 -52 0
+  rotation 0 0 1 3.1416
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/sola_donulmez.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_sola_donulmez"
+}
+DEF TABELA_SOLA_DONULMEZ Solid {
+  translation 3.2 -53 0
+  rotation 0 0 1 -1.5708
+  children [
+    Pose {
+      translation 0 0 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 0.6
+            metalness 0
+          }
+          geometry Cylinder {
+            height 2.2
+            radius 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 2.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/sola_donulmez.png"
+              ]
+            }
+            roughness 0.7
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.7 0.7
+          }
+        }
+      ]
+    }
+  ]
+  name "tabela_sola_donulmez"
+}
+
+DEF YON_OKU_1 Solid {
+  translation 0 -56 0.06
+  rotation 0 0 1 1.5708
+  children [
+    DEF OK_SEKLI Group {
+      children [
+        Pose {
+          translation -0.6 0 0
+          children [
+            Shape {
+              appearance DEF OK_BEYAZ PBRAppearance {
+                baseColor 0.9 0.9 0.9
+                roughness 1
+                metalness 0
+              }
+              geometry Box { size 1.6 0.35 0.01 }
+            }
+          ]
+        }
+        Shape {
+          appearance USE OK_BEYAZ
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [ 1 0 0.006, 0 0.7 0.006, 0 -0.7 0.006 ]
+            }
+            coordIndex [ 0 1 2 -1 ]
+          }
+        }
+      ]
+    }
+  ]
+  name "yon_oku_1"
+}
+Solid {
+  translation 0 -66 0.06
+  rotation 0 0 1 1.5708
+  children [ USE OK_SEKLI ]
+  name "yon_oku_2"
+}
+Solid {
+  translation -66 0 0.06
+  children [ USE OK_SEKLI ]
+  name "yon_oku_3"
+}
+Solid {
+  translation -73 0 0.06
+  children [ USE OK_SEKLI ]
+  name "yon_oku_4"
 }
