@@ -60,55 +60,83 @@ def main():
     direksiyon = 0.0
     otonom = False
     onceki_tus = -1
-
+    sayac = 0
+    yumusak_cx = None
+    kayip_kare = 0
     while surucu.step() != -1:
         goruntu = kamera_goruntusu_al(kamera)
-        maske = serit.beyaz_cizgi_maskesi(goruntu)
+        kus = serit.kusbakisi(goruntu)
+        maske = serit.beyaz_cizgi_maskesi(kus, roi_ust=0.0)
+        maske = serit.ince_cizgiler(maske)
+        
+        ham_cx = serit.cizgi_merkezi(maske)
+        gecit = (ham_cx == -1)
 
-        yukseklik = goruntu.shape[0]
-        referans_y = int(yukseklik * ayarlar.REFERANS_SATIR_ORANI)
+        if (ham_cx is not None and not gecit and yumusak_cx is not None
+                and abs(ham_cx - yumusak_cx) > ayarlar.MAX_ZIPLAMA
+                and kayip_kare <= ayarlar.TUT_KARE):
+            ham_cx = None   # ani sicrama: bu kareyi gecersiz say
 
-        # Yesil nokta: hedef konum
-        cv2.circle(goruntu, (ayarlar.HEDEF_X, referans_y), 6, (0, 255, 0), -1)
+        if ham_cx is not None and not gecit:
+            kayip_kare = 0
+            ...
 
-        dogru = serit.cizgi_dogrusu(maske)
-        if dogru is not None:
-            ust_y = int(yukseklik * ayarlar.ROI_UST_ORAN)
-            alt_y = yukseklik - 1
-            baslangic = (serit.dogrunun_x_konumu(dogru, ust_y), ust_y)
-            bitis = (serit.dogrunun_x_konumu(dogru, alt_y), alt_y)
-            # Kirmizi: bulunan cizgi. Sari nokta: olcum noktasi.
-            cv2.line(goruntu, baslangic, bitis, (0, 0, 255), 2)
-            cizgi_x = serit.dogrunun_x_konumu(dogru, referans_y)
-            cv2.circle(goruntu, (cizgi_x, referans_y), 6, (0, 255, 255), -1)
-            sapma = cizgi_x - ayarlar.HEDEF_X
+        if ham_cx is not None and not gecit:
+            kayip_kare = 0
+            if yumusak_cx is None:
+                yumusak_cx = ham_cx
+            else:
+                fark = ham_cx - yumusak_cx
+                fark = max(-ayarlar.MAX_CX_ADIMI, min(ayarlar.MAX_CX_ADIMI, fark))
+                yumusak_cx += fark
+            cx = int(yumusak_cx)
         else:
-            sapma = None
+            kayip_kare += 1
+            if gecit or kayip_kare > ayarlar.TUT_KARE:
+                yumusak_cx = None
+            cx = None
 
-        # A tusu otonom modu acip kapatir (tus basili kalinca tekrar etmesin)
+        sapma = None if (cx is None or gecit) else cx - ayarlar.HEDEF_X
+        # Kusbakisi uzerine olcum noktalarini ciz
+        kus_yuk, kus_gen = kus.shape[:2]
+        orta_y = kus_yuk // 2
+        cv2.circle(kus, (ayarlar.HEDEF_X, orta_y), 6, (0, 255, 0), -1)
+        if cx is not None and cx != -1:
+            cv2.circle(kus, (cx, orta_y), 6, (0, 255, 255), -1)
+
+        # Kamera uzerine kusbakisi yamugunu ciz (ayar icin)
+        yukseklik, genislik = goruntu.shape[:2]
+        yamuk = np.array([[genislik * x, yukseklik * y]
+                          for x, y in ayarlar.KUSBAKISI_KAYNAK], np.int32)
+        yamuk = yamuk[[0, 1, 3, 2]]
+        cv2.polylines(goruntu, [yamuk], True, (255, 255, 0), 1)
+
+        sayac += 1
+        if sayac % 5 == 0:
+            print("cx:", cx, "sapma:", sapma, "dir:", round(direksiyon, 2))
+
+        cv2.imshow("Kamera", goruntu)
+        cv2.imshow("Kusbakisi", kus)
+        cv2.imshow("Maske", maske)
+        cv2.waitKey(1)
+
         tus = klavye.getKey()
-        if tus == ord("A") and onceki_tus != ord("A"):
+
+        # A tusuna basildigi anda otonomu ac/kapat
+        if tus == ord('A') and onceki_tus != ord('A'):
             otonom = not otonom
+            print("OTONOM:", otonom)
         onceki_tus = tus
 
         if otonom:
-            direksiyon = dir_modulu.direksiyon_acisi(sapma, direksiyon)
-            hiz = ayarlar.OTONOM_HIZ
+            direksiyon = dir_modulu.direksiyon_acisi(sapma, direksiyon, gecit, kayip_kare, serit.son_egim)
+            hiz = min(ayarlar.OTONOM_HIZ, hiz + 0.05)
+            if kayip_kare > ayarlar.DUR_KARE:
+                hiz = 0.0
         else:
             hiz, direksiyon = klavye_ile_surus(tus, hiz, direksiyon)
 
         surucu.setCruisingSpeed(hiz)
         surucu.setSteeringAngle(direksiyon)
-
-        # Durum yazisi (Turkce karakter kullanma, putText desteklemez)
-        durum = "OTONOM" if otonom else "MANUEL"
-        yazi = f"{durum}  sapma:{sapma}  direksiyon:{direksiyon:.2f}"
-        cv2.putText(goruntu, yazi, (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
-                    0.6, (255, 255, 255), 2)
-
-        cv2.imshow("Kamera", goruntu)
-        cv2.imshow("Maske", maske)
-        cv2.waitKey(1)
-
 
 main()

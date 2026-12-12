@@ -12,3 +12,9 @@ Taslak olarak daha sonra düzenlemek üzere world, controller ve şerit takip do
 
 Parkura tasarımını temel olarak nasıl yapacağımı öğrenmek için Claude birkaç örnek yaptırdım.
 
+Parkura tabelalar ekledim ama Claude'un verdiği koordinatlar mantıksız olduğu için düzelteceğim.
+
+12 ARALIK 2026
+
+Şerit takibi için dosya hazırlama.
+

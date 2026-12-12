@@ -169,6 +169,7 @@ RangeRoverSportSVR {
       translation 0 0 0.5
       width 640
       height 360
+      fieldOfView 2.0
     }
   ]
   sensorsSlotTop [
@@ -2235,7 +2236,7 @@ DEF TABELA_SOLA_MECBURI Solid {
   name "tabela_sola_mecburi"
 }
 DEF ENGEL_KUTU Solid {
-  translation 12 -46.75 0.5
+  translation 12 -55 0.5
   children [
     Shape {
       appearance PBRAppearance {
@@ -2254,7 +2255,7 @@ DEF ENGEL_KUTU Solid {
   }
 }
 DEF ENGEL_VARIL Solid {
-  translation -12 46.75 0.5
+  translation -12 52 0.5
   children [
     Shape {
       appearance PBRAppearance {
@@ -2275,48 +2276,6 @@ DEF ENGEL_VARIL Solid {
   }
 }
 
-DEF TABELA_SOLA_DONULMEZ Solid {
-  translation 36 -52 0
-  rotation 0 0 1 3.1416
-  children [
-    Pose {
-      translation 0 0 1.1
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.5 0.5 0.5
-            roughness 0.6
-            metalness 0
-          }
-          geometry Cylinder {
-            height 2.2
-            radius 0.04
-          }
-        }
-      ]
-    }
-    Pose {
-      translation 0 0 2.2
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColorMap ImageTexture {
-              url [
-                "textures/sola_donulmez.png"
-              ]
-            }
-            roughness 0.7
-            metalness 0
-          }
-          geometry Box {
-            size 0.02 0.7 0.7
-          }
-        }
-      ]
-    }
-  ]
-  name "tabela_sola_donulmez"
-}
 DEF TABELA_SOLA_DONULMEZ Solid {
   translation 3.2 -53 0
   rotation 0 0 1 -1.5708
