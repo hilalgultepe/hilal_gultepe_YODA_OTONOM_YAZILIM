@@ -14,7 +14,11 @@ Parkura tasarımını temel olarak nasıl yapacağımı öğrenmek için Claude 
 
 Parkura tabelalar ekledim ama Claude'un verdiği koordinatlar mantıksız olduğu için düzelteceğim.
 
+YZ Hataları: Tabelalar da yön hatası yaptı. 
+
 12 ARALIK 2026
 
 Şerit takibi için dosya hazırlama.
+Lidar ile engel tespiti için dosya.
 
+YZ Hataları: Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor.

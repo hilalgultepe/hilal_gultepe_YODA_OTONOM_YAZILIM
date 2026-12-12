@@ -21,11 +21,13 @@ def beyaz_cizgi_maskesi(goruntu, roi_ust=None):
     return maske
     
 
-def cizgi_merkezi(maske):
+def cizgi_merkezi(maske, max_x_oran=None):
     global son_egim
+    if max_x_oran is None:
+        max_x_oran = ayarlar.OLCUM_MAX_X_ORAN
     yukseklik, genislik = maske.shape
     sol = int(genislik * ayarlar.OLCUM_MIN_X_ORAN)
-    sag = int(genislik * ayarlar.OLCUM_MAX_X_ORAN)
+    sag = int(genislik * max_x_oran)
     ys, xs = np.nonzero(maske[:, sol:sag])
     xs = xs + sol    # tam goruntudeki x konumuna cevir   
 

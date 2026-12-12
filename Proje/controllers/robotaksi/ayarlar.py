@@ -32,7 +32,6 @@ OTONOM_HIZ = 5.0    # km/h, otonom modda sabit hiz
 
 OLCUM_UST_ORAN = 0.55
 OLCUM_ALT_ORAN = 1.0
-OLCUM_MAX_X_ORAN = 0.55
 OLCUM_MIN_X_ORAN = 0.0
 KD = 0
 SUMLAMA = 0.5
@@ -64,3 +63,19 @@ MAX_CIZGI_GENISLIGI = 13
 MAX_ZIPLAMA = 999
 
 KEGIM = 0.4 # yon hatasi (cizgi egimi) kazanci
+
+ENGEL_DUR_MESAFESI = 2.5
+
+KACIS_BASLAT_MESAFESI = 12.0   # engele bu kadar kala kacisa basla (m)
+ENGEL_UZUNLUGU = 1.0          # m
+GUVENLI_PAYI = 4.0            # arac boyu kadar ek yol (m)
+HEDEF_X_SOL = 165             # komsu seritte cizginin gorunecegi x
+KAYMA_ADIMI = 0.7             # hedef her karede en fazla bu kadar piksel kayar
+ENGEL_DUR_MESAFESI = 2.5
+OLCUM_MAX_X_ORAN = 0.55       # cizgi x=150'ye kayinca gorunsun
+DONUS_ADIMI = 2.0
+OLCUM_MAX_X_ORAN_KACIS = 0.72
+
+SERIT_YARI_GENISLIK = 1.2 # m. Araç yarı genişliği (~1.0) + pay. Bundan yanda kalan nesneler engel sayılmaz
+
+MIN_ENGEL_ISINI = 3   # bir nesne engel sayilmak icin en az bu kadar yan yana isinla gorunmeli (direkleri eler)

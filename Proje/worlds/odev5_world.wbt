@@ -164,22 +164,22 @@ RangeRoverSportSVR {
   translation -10 -46.75 0.4
   rotation 0 0 1 0
   controller "robotaksi"
-  sensorsSlotFront [
+    sensorsSlotFront [
     Camera {
       translation 0 0 0.5
       width 640
       height 360
       fieldOfView 2.0
     }
-  ]
-  sensorsSlotTop [
     Lidar {
-      translation 0 0 0.2
+      translation 0 0 0.3
       horizontalResolution 360
       fieldOfView 3.14
       numberOfLayers 1
       maxRange 20
     }
+  ]
+  sensorsSlotTop [
   ]
 }
 Solid {
@@ -2236,7 +2236,7 @@ DEF TABELA_SOLA_MECBURI Solid {
   name "tabela_sola_mecburi"
 }
 DEF ENGEL_KUTU Solid {
-  translation 12 -55 0.5
+  translation 12 -46.75 0.5
   children [
     Shape {
       appearance PBRAppearance {
@@ -2255,7 +2255,7 @@ DEF ENGEL_KUTU Solid {
   }
 }
 DEF ENGEL_VARIL Solid {
-  translation -12 52 0.5
+  translation -12 46.75 0.5
   children [
     Shape {
       appearance PBRAppearance {
@@ -2276,7 +2276,7 @@ DEF ENGEL_VARIL Solid {
   }
 }
 
-DEF TABELA_SOLA_DONULMEZ Solid {
+DEF TABELA_SOLA_DONULMEZ2 Solid {
   translation 3.2 -53 0
   rotation 0 0 1 -1.5708
   children [
@@ -2316,7 +2316,7 @@ DEF TABELA_SOLA_DONULMEZ Solid {
       ]
     }
   ]
-  name "tabela_sola_donulmez"
+  name "tabela_sola_donulmez2"
 }
 
 DEF YON_OKU_1 Solid {

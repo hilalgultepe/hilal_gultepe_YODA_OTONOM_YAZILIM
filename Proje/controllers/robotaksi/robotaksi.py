@@ -4,7 +4,8 @@ import numpy as np
 import cv2
 from kontrol import direksiyon as dir_modulu
 import ayarlar
-from algilama import serit
+from algilama import serit, engel
+from kontrol.kacinma import Kacinma
 
 
 def kamera_goruntusu_al(kamera):
@@ -14,15 +15,6 @@ def kamera_goruntusu_al(kamera):
         (kamera.getHeight(), kamera.getWidth(), 4)
     )
     return goruntu[:, :, :3].copy()
-
-
-def on_mesafe(lidar):
-    """Aracin onundeki en yakin engelin mesafesini (metre) dondurur."""
-    olcumler = lidar.getRangeImage()
-    orta = len(olcumler) // 2
-    on = olcumler[orta - ayarlar.LIDAR_ON_ORNEK : orta + ayarlar.LIDAR_ON_ORNEK]
-    return min(on)
-
 
 def klavye_ile_surus(tus, hiz, direksiyon):
     """Basilan tusa gore yeni hizi ve direksiyon acisini hesaplar."""
@@ -63,23 +55,36 @@ def main():
     sayac = 0
     yumusak_cx = None
     kayip_kare = 0
+    kacinma = Kacinma()
+    hedef_x = ayarlar.HEDEF_X
+    onceki_durum = "SERIT"
     while surucu.step() != -1:
         goruntu = kamera_goruntusu_al(kamera)
+        mesafe = engel.on_mesafe(lidar)
+        hiz_kmh = surucu.getCurrentSpeed()
+        if hiz_kmh != hiz_kmh:        # nan kontrolu
+            hiz_kmh = 0.0
+        yol_adimi = abs(hiz_kmh) / 3.6 * adim / 1000
+        if otonom:
+            hedef_x, dur = kacinma.guncelle(mesafe, yol_adimi)
+            if kacinma.durum == "KAC" and onceki_durum != "KAC":
+                print("KAC basladi:", [round(r, 1) for r in engel.on_ornekler(lidar)])
+            onceki_durum = kacinma.durum
+        else:
+            hedef_x, dur = ayarlar.HEDEF_X, False
         kus = serit.kusbakisi(goruntu)
         maske = serit.beyaz_cizgi_maskesi(kus, roi_ust=0.0)
         maske = serit.ince_cizgiler(maske)
         
-        ham_cx = serit.cizgi_merkezi(maske)
+        max_oran = (ayarlar.OLCUM_MAX_X_ORAN if kacinma.durum == "SERIT"
+                    else ayarlar.OLCUM_MAX_X_ORAN_KACIS)
+        ham_cx = serit.cizgi_merkezi(maske, max_oran)
         gecit = (ham_cx == -1)
 
         if (ham_cx is not None and not gecit and yumusak_cx is not None
                 and abs(ham_cx - yumusak_cx) > ayarlar.MAX_ZIPLAMA
                 and kayip_kare <= ayarlar.TUT_KARE):
             ham_cx = None   # ani sicrama: bu kareyi gecersiz say
-
-        if ham_cx is not None and not gecit:
-            kayip_kare = 0
-            ...
 
         if ham_cx is not None and not gecit:
             kayip_kare = 0
@@ -96,11 +101,11 @@ def main():
                 yumusak_cx = None
             cx = None
 
-        sapma = None if (cx is None or gecit) else cx - ayarlar.HEDEF_X
+        sapma = None if (cx is None or gecit) else cx - hedef_x
         # Kusbakisi uzerine olcum noktalarini ciz
         kus_yuk, kus_gen = kus.shape[:2]
         orta_y = kus_yuk // 2
-        cv2.circle(kus, (ayarlar.HEDEF_X, orta_y), 6, (0, 255, 0), -1)
+        cv2.circle(kus, (hedef_x, orta_y), 6, (0, 255, 0), -1)
         if cx is not None and cx != -1:
             cv2.circle(kus, (cx, orta_y), 6, (0, 255, 255), -1)
 
@@ -110,10 +115,11 @@ def main():
                           for x, y in ayarlar.KUSBAKISI_KAYNAK], np.int32)
         yamuk = yamuk[[0, 1, 3, 2]]
         cv2.polylines(goruntu, [yamuk], True, (255, 255, 0), 1)
-
+        cv2.putText(goruntu, kacinma.durum, (10, 30),
+        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
         sayac += 1
         if sayac % 5 == 0:
-            print("cx:", cx, "sapma:", sapma, "dir:", round(direksiyon, 2))
+            print("cx:", cx, "sapma:", sapma, "mesafe:", round(mesafe, 1), "dir:", round(direksiyon, 2))
 
         cv2.imshow("Kamera", goruntu)
         cv2.imshow("Kusbakisi", kus)
@@ -129,13 +135,19 @@ def main():
         onceki_tus = tus
 
         if otonom:
-            direksiyon = dir_modulu.direksiyon_acisi(sapma, direksiyon, gecit, kayip_kare, serit.son_egim)
+            direksiyon = dir_modulu.direksiyon_acisi(
+                sapma, direksiyon, gecit, kayip_kare, serit.son_egim)
             hiz = min(ayarlar.OTONOM_HIZ, hiz + 0.05)
             if kayip_kare > ayarlar.DUR_KARE:
                 hiz = 0.0
+            if dur:
+                hiz = 0.0
+                surucu.setBrakeIntensity(1.0)
+            else:
+                surucu.setBrakeIntensity(0.0)
         else:
             hiz, direksiyon = klavye_ile_surus(tus, hiz, direksiyon)
-
+            surucu.setBrakeIntensity(0.0)
         surucu.setCruisingSpeed(hiz)
         surucu.setSteeringAngle(direksiyon)
 
