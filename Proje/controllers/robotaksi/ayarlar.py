@@ -95,3 +95,9 @@ HIZ_ARTIS_ADIMI = 0.05          # otonomda her karede hiz artisi (km/h)
 # YOLO veri toplama
 VERI_KLASORU = "../../veri/ham"   # Webots kontrolcu klasorunden Proje/veri/ham
 VERI_ARALIGI = 20                 # kac karede bir goruntu kaydedilsin
+
+# --- Tabela algilama (YOLO) ---
+MODEL_YOLU = "../../model/best.pt"   # controller klasorune gore yol
+YOLO_GUVEN_ESIGI = 0.5               # bunun altindaki tahminler cizilmez
+YOLO_GORUNTU_BOYUTU = 640            # egitimdeki imgsz ile ayni
+YOLO_KARE_ATLAMA = 2                 # her 2 karede bir calistir (hiz icin)

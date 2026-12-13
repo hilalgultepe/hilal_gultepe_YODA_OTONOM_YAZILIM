@@ -7,6 +7,7 @@ import ayarlar
 from algilama import serit, engel
 from kontrol.kacinma import Kacinma
 import os
+from algilama.tabela import TabelaAlgilayici
 
 
 def kamera_goruntusu_al(kamera):
@@ -60,11 +61,17 @@ def main():
     hedef_x = ayarlar.HEDEF_X
     onceki_durum = "SERIT"
     kayit = False
+    tabela = TabelaAlgilayici()
+    tabela_sonuclari = []
     os.makedirs(ayarlar.VERI_KLASORU, exist_ok=True)
     kayitli = len(os.listdir(ayarlar.VERI_KLASORU))
     while surucu.step() != -1:
         goruntu = kamera_goruntusu_al(kamera)
         ham = goruntu.copy()
+        if sayac % ayarlar.YOLO_KARE_ATLAMA == 0:
+            tabela_sonuclari = tabela.algila(ham)
+        tabela_goruntu = tabela.ciz(ham.copy(), tabela_sonuclari)
+        cv2.imshow("Tabela Algilama", tabela_goruntu)
         mesafe = engel.on_mesafe(lidar)
         hiz_kmh = surucu.getCurrentSpeed()
         if hiz_kmh != hiz_kmh:        # nan kontrolu
