@@ -10,15 +10,16 @@ Taslak olarak daha sonra düzenlemek üzere world, controller ve şerit takip do
 
 10 ARALIK 2026
 
-Parkura tasarımını temel olarak nasıl yapacağımı öğrenmek için Claude birkaç örnek yaptırdım.
-
-Parkura tabelalar ekledim ama Claude'un verdiği koordinatlar mantıksız olduğu için düzelteceğim.
-
-YZ Hataları: Tabelalar da yön hatası yaptı. 
+Parkura tasarımını temel olarak nasıl yapacağımı öğrenmek için Claude birkaç örnek yaptırdım. Parkura tabelalar ekledim ama Claude'un verdiği koordinatlar mantıksız olduğu için kendim düzelttim. Tabelalar da yön hatası yaptı. 
 
 12 ARALIK 2026
 
 Şerit takibi için dosya hazırlama.
 Lidar ile engel tespiti için dosya.
 
-YZ Hataları: Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor. Hız ayarında birden fazla kez deneme yaptı.
+Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor. Hız ayarında birden fazla kez deneme yaptı.
+
+13 ARALIK 2026
+
+Tabela veri seti toplamak için dosya hazırlama.
+Roboflaw'da elle etiketlemeyi öğrenmek için kullandım. Colab'da YOLOv8n eğitimi.
