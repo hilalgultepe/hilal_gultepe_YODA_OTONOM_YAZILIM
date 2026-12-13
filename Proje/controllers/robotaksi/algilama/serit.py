@@ -14,12 +14,11 @@ def beyaz_cizgi_maskesi(goruntu, roi_ust=None):
     alt = np.array([0, 0, ayarlar.BEYAZ_ESIK])
     ust = np.array([179, ayarlar.BEYAZ_MAX_DOYGUNLUK, 255])
     maske = cv2.inRange(hsv, alt, ust)
-
     # Gokyuzu ve daglari saymamak icin goruntunun ustunu sifirla
     ust_sinir = int(goruntu.shape[0] * roi_ust)
     maske[:ust_sinir, :] = 0
     return maske
-    
+
 
 def cizgi_merkezi(maske, max_x_oran=None):
     global son_egim
@@ -47,6 +46,7 @@ def cizgi_merkezi(maske, max_x_oran=None):
         return None
     return cx
 
+
 def kusbakisi(goruntu):
     """Kamera goruntusunu yukaridan bakis (kusbakisi) goruntusune cevirir."""
     yukseklik, genislik = goruntu.shape[:2]
@@ -57,6 +57,7 @@ def kusbakisi(goruntu):
     hedef = np.float32([[0, y], [g, y], [0, 0], [g, 0]])
     matris = cv2.getPerspectiveTransform(kaynak, hedef)
     return cv2.warpPerspective(goruntu, matris, (g, y))
+
 
 def ince_cizgiler(maske):
     """Kalin beyaz alanlari (yaya gecidi) eler, sadece ince serit cizgilerini birakir."""

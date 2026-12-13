@@ -66,25 +66,36 @@ def main():
             hiz_kmh = 0.0
         yol_adimi = abs(hiz_kmh) / 3.6 * adim / 1000
         if otonom:
-            hedef_x, dur = kacinma.guncelle(mesafe, yol_adimi)
-            if kacinma.durum == "KAC" and onceki_durum != "KAC":
-                print("KAC basladi:", [round(r, 1) for r in engel.on_ornekler(lidar)])
+            genislik = engel.engel_genisligi(lidar, mesafe) if mesafe < ayarlar.KACIS_BASLAT_MESAFESI else 0.0
+            hedef_x, dur = kacinma.guncelle(mesafe, yol_adimi, genislik)
+            if kacinma.durum != onceki_durum:
+                print("DURUM:", onceki_durum, "->", kacinma.durum,
+                      "| mesafe:", round(mesafe, 1),
+                      "| genislik:", round(genislik, 1),
+                      "| kalan:", round(kacinma.kalan, 1),
+                      "| hedef_x:", hedef_x)
             onceki_durum = kacinma.durum
         else:
             hedef_x, dur = ayarlar.HEDEF_X, False
         kus = serit.kusbakisi(goruntu)
         maske = serit.beyaz_cizgi_maskesi(kus, roi_ust=0.0)
         maske = serit.ince_cizgiler(maske)
-        
+
         max_oran = (ayarlar.OLCUM_MAX_X_ORAN if kacinma.durum == "SERIT"
                     else ayarlar.OLCUM_MAX_X_ORAN_KACIS)
         ham_cx = serit.cizgi_merkezi(maske, max_oran)
         gecit = (ham_cx == -1)
 
+        # Kayip sirasinda yumusatmayi ne kadar tutacagiz
+        tut_kare = (ayarlar.TUT_KARE if kacinma.durum == "SERIT"
+                    else ayarlar.KAC_TUT_KARE)
+
+        # Sicrama filtresi: sadece kacinma (KAC/DON) sirasinda calisir
         if (ham_cx is not None and not gecit and yumusak_cx is not None
+                and kacinma.durum != "SERIT"
                 and abs(ham_cx - yumusak_cx) > ayarlar.MAX_ZIPLAMA
-                and kayip_kare <= ayarlar.TUT_KARE):
-            ham_cx = None   # ani sicrama: bu kareyi gecersiz say
+                and kayip_kare <= tut_kare):
+            ham_cx = None   # kacinma sirasinda ani sicrama: bu kareyi gecersiz say
 
         if ham_cx is not None and not gecit:
             kayip_kare = 0
@@ -97,7 +108,7 @@ def main():
             cx = int(yumusak_cx)
         else:
             kayip_kare += 1
-            if gecit or kayip_kare > ayarlar.TUT_KARE:
+            if gecit or kayip_kare > tut_kare:
                 yumusak_cx = None
             cx = None
 
@@ -116,7 +127,7 @@ def main():
         yamuk = yamuk[[0, 1, 3, 2]]
         cv2.polylines(goruntu, [yamuk], True, (255, 255, 0), 1)
         cv2.putText(goruntu, kacinma.durum, (10, 30),
-        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
         sayac += 1
         if sayac % 5 == 0:
             print("cx:", cx, "sapma:", sapma, "mesafe:", round(mesafe, 1), "dir:", round(direksiyon, 2))
@@ -137,7 +148,7 @@ def main():
         if otonom:
             direksiyon = dir_modulu.direksiyon_acisi(
                 sapma, direksiyon, gecit, kayip_kare, serit.son_egim)
-            hiz = min(ayarlar.OTONOM_HIZ, hiz + 0.05)
+            hiz = min(ayarlar.OTONOM_HIZ, hiz + ayarlar.HIZ_ARTIS_ADIMI)
             if kayip_kare > ayarlar.DUR_KARE:
                 hiz = 0.0
             if dur:

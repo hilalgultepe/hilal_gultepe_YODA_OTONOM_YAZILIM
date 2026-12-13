@@ -21,4 +21,4 @@ YZ Hataları: Tabelalar da yön hatası yaptı.
 Şerit takibi için dosya hazırlama.
 Lidar ile engel tespiti için dosya.
 
-YZ Hataları: Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor.
+YZ Hataları: Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor. Hız ayarında birden fazla kez deneme yaptı.
