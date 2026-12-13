@@ -91,3 +91,7 @@ KAYIP_MIN_ACI = 0.15
 DIREKSIYON_KAYIP_SONUMU = 0.9   # cizgi kayipta/gecitte direksiyonun her karede azalma carpani
 SAPMA_ESKI_AGIRLIK = 0.7        # son_sapma yumusatmasinda eski degerin agirligi
 HIZ_ARTIS_ADIMI = 0.05          # otonomda her karede hiz artisi (km/h)
+
+# YOLO veri toplama
+VERI_KLASORU = "../../veri/ham"   # Webots kontrolcu klasorunden Proje/veri/ham
+VERI_ARALIGI = 20                 # kac karede bir goruntu kaydedilsin

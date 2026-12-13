@@ -6,6 +6,7 @@ from kontrol import direksiyon as dir_modulu
 import ayarlar
 from algilama import serit, engel
 from kontrol.kacinma import Kacinma
+import os
 
 
 def kamera_goruntusu_al(kamera):
@@ -58,8 +59,12 @@ def main():
     kacinma = Kacinma()
     hedef_x = ayarlar.HEDEF_X
     onceki_durum = "SERIT"
+    kayit = False
+    os.makedirs(ayarlar.VERI_KLASORU, exist_ok=True)
+    kayitli = len(os.listdir(ayarlar.VERI_KLASORU))
     while surucu.step() != -1:
         goruntu = kamera_goruntusu_al(kamera)
+        ham = goruntu.copy()
         mesafe = engel.on_mesafe(lidar)
         hiz_kmh = surucu.getCurrentSpeed()
         if hiz_kmh != hiz_kmh:        # nan kontrolu
@@ -143,6 +148,12 @@ def main():
         if tus == ord('A') and onceki_tus != ord('A'):
             otonom = not otonom
             print("OTONOM:", otonom)
+        if tus == ord('V') and onceki_tus != ord('V'):
+            kayit = not kayit
+            print("KAYIT:", kayit)
+        if kayit and sayac % ayarlar.VERI_ARALIGI == 0:
+            cv2.imwrite(f"{ayarlar.VERI_KLASORU}/goruntu_{kayitli:04d}.png", ham)
+            kayitli += 1
         onceki_tus = tus
 
         if otonom:
