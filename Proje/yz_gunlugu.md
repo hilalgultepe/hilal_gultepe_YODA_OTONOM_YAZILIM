@@ -17,7 +17,7 @@ Parkura tasarımını temel olarak nasıl yapacağımı öğrenmek için Claude 
 Şerit takibi için dosya hazırlama.
 Lidar ile engel tespiti için dosya.
 
-Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor. Hız ayarında birden fazla kez deneme yaptı.
+Yaya geçidini algılamada hata yaptı. Yaya geçitlerini de engel sanıyor. Hız ayarında birden fazla kez deneme yaptı. Lidarı önce aracın çatısına koymuştu ama alçak engelleri göremedi. Bu yüzden tampona indirdi.
 
 13 ARALIK 2026
 
